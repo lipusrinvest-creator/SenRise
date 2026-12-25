@@ -1,141 +1,378 @@
 {
-  "date": "2026-12-25",
-  "version": "0.1",
+  "version": "1.0",
+  "updated": "2026-12-25",
   "items": [
     {
+      "id": "S6",
+      "name": "涨停后次日承接",
+      "entry": "涨停观察",
+      "url": "",
+      "repo": "Invest Buddy",
+      "license": "",
+      "enabled": false,
+      "proposed_logic": "前一日收盘封住涨停后，对比次日开盘价、前半小时成交量和分时均价，观察强势能否延续。",
+      "inputs": "对应板块及当日有效涨停价、交易日历、分时量价、同期成交量",
+      "limitations": "一字板不代表可成交。停牌、无涨跌幅限制或无法核实涨停价时跳过。",
+      "type": "个股",
+      "markets": [
+        "A股"
+      ],
+      "style": "事件",
+      "period": "日内"
+    },
+    {
+      "id": "S7",
+      "name": "美股财报跳空",
+      "entry": "财报事件",
+      "url": "",
+      "repo": "Invest Buddy",
+      "license": "",
+      "enabled": false,
+      "proposed_logic": "按财报公布时间定位首个常规交易时段，对照前收盘价看跳空幅度和首小时缺口回补情况。",
+      "inputs": "实际披露时刻、纽约交易日历、除权调整、常规时段开盘和首小时价格",
+      "limitations": "盘后报价和次日开盘可能相差很大。披露时间不明、拆股未校正时暂停。",
+      "type": "个股",
+      "markets": [
+        "美股"
+      ],
+      "style": "事件",
+      "period": "日内"
+    },
+    {
+      "id": "E1",
+      "name": "ETF 相对强弱轮动",
+      "entry": "同市场比较",
+      "url": "",
+      "repo": "Invest Buddy",
+      "license": "",
+      "enabled": false,
+      "proposed_logic": "每月末对比同市场 ETF 近20期和60期的表现，列出两个周期排名都靠前的品种。",
+      "inputs": "同币种、同市场 ETF 池，完整61个交易日的分红调整收盘价和成交额",
+      "limitations": "排名靠前也可能亏损。剔除历史不足或流动性不达标标的，池内不足两只即暂停。",
+      "type": "ETF",
+      "markets": [
+        "A股",
+        "美股",
+        "港股"
+      ],
+      "style": "轮动",
+      "period": "月度"
+    },
+    {
       "id": "S1",
-      "category": "股票",
       "name": "开盘区间突破",
-      "priority": "优先",
       "repo": "je-suis-tm/quant-trading",
-      "stars_approx": "11.5k",
       "license": "Apache-2.0",
       "url": "https://github.com/je-suis-tm/quant-trading/blob/master/Dual%20Thrust%20backtest.py",
       "entry": "Dual Thrust",
       "proposed_logic": "用前几日的波幅给今天开盘价画出上下界，越界时提醒。",
       "inputs": "前期日线高低收、今日开盘及盘中价",
       "limitations": "震荡时容易反复穿线。除权日若价格口径不一致就暂停。",
-      "enabled": false
-    },
-    {
-      "id": "S2",
-      "category": "股票",
-      "name": "双均线交叉",
-      "priority": "备选",
-      "repo": "kernc/backtesting.py",
-      "stars_approx": "9.5k",
-      "license": "AGPL-3.0",
-      "url": "https://github.com/kernc/backtesting.py",
-      "entry": "SmaCross",
-      "proposed_logic": "10期均线上穿或下穿20期均线时提醒，区分刚交叉与持续走强。",
-      "inputs": "至少21期同口径收盘价",
-      "limitations": "横盘期误报多。与已有方向判断重叠，建议作为可选提醒。",
-      "enabled": false
-    },
-    {
-      "id": "S3",
-      "category": "股票",
-      "name": "股票配对偏离",
-      "priority": "研究",
-      "repo": "je-suis-tm/quant-trading",
-      "stars_approx": "11.5k",
-      "license": "Apache-2.0",
-      "url": "https://github.com/je-suis-tm/quant-trading/blob/master/Pair%20trading%20backtest.py",
-      "entry": "Pair trading",
-      "proposed_logic": "先检验两只股票的长期关系，再观察价差残差偏离均值的程度。",
-      "inputs": "两股对齐的复权收盘价、协整检验",
-      "limitations": "关系破裂时停用。仅在可配对标的间比较，不假设可以卖空。",
-      "enabled": false
+      "enabled": false,
+      "type": "个股",
+      "markets": [
+        "A股",
+        "美股",
+        "港股"
+      ],
+      "style": "突破",
+      "period": "日内"
     },
     {
       "id": "O1",
-      "category": "期权",
       "name": "保护性看跌",
-      "priority": "优先",
       "repo": "goldspanlabs/optopsy",
-      "stars_approx": "1.6k",
       "license": "AGPL-3.0",
       "url": "https://github.com/goldspanlabs/optopsy",
       "entry": "protective_put",
       "proposed_logic": "持股同时买入看跌期权，比较不同保护底价要花多少钱。",
       "inputs": "持股数量与成本、看跌期权卖价、行权价、到期日、合约乘数",
       "limitations": "保护有期限，权利金会降低收益。持仓与合约不匹配时不能显示全额保护。",
-      "enabled": false
-    },
-    {
-      "id": "O2",
-      "category": "期权",
-      "name": "备兑看涨",
-      "priority": "备选",
-      "repo": "goldspanlabs/optopsy",
-      "stars_approx": "1.6k",
-      "license": "AGPL-3.0",
-      "url": "https://github.com/goldspanlabs/optopsy",
-      "entry": "covered_call",
-      "proposed_logic": "持有足量股票并卖出对应看涨期权，测算权利金和上涨收益上限。",
-      "inputs": "持股数量、看涨期权买价、行权价、到期日、乘数、分红",
-      "limitations": "下跌仍会亏损，美式期权还可能提前被指派。持股不足时暂停。",
-      "enabled": false
-    },
-    {
-      "id": "O3",
-      "category": "期权",
-      "name": "牛市看涨价差",
-      "priority": "研究",
-      "repo": "goldspanlabs/optopsy",
-      "stars_approx": "1.6k",
-      "license": "AGPL-3.0",
-      "url": "https://github.com/goldspanlabs/optopsy",
-      "entry": "long_call_spread",
-      "proposed_logic": "同时买低行权价、卖高行权价的同到期看涨期权，比较净支出与到期收益上限。",
-      "inputs": "同标的两档同步买卖报价、到期日、乘数、费用",
-      "limitations": "上涨收益有限。缺一腿报价就停止测算，实际成交可能有滑点。",
-      "enabled": false
+      "enabled": false,
+      "type": "期权",
+      "markets": [
+        "美股"
+      ],
+      "style": "对冲",
+      "period": "到期"
     },
     {
       "id": "C1",
-      "category": "加密",
-      "name": "均线交叉与蜡烛确认",
-      "priority": "优先",
+      "name": "EMA 交叉与平均K线",
       "repo": "freqtrade/freqtrade-strategies",
-      "stars_approx": "5.7k",
       "license": "GPL-3.0",
       "url": "https://github.com/freqtrade/freqtrade-strategies/blob/main/user_data/strategies/Strategy001.py",
       "entry": "Strategy001",
       "proposed_logic": "20期指数均线上穿50期线，同时平均K线收阳且收在20期线上方，提示趋势转强。",
       "inputs": "5分钟开高低收，预热20、50、100期指数均线",
       "limitations": "平均K线并非成交价。震荡时会滞后，未收盘不触发。",
-      "enabled": false
+      "enabled": false,
+      "type": "加密",
+      "markets": [
+        "现货"
+      ],
+      "style": "趋势",
+      "period": "5分钟"
+    },
+    {
+      "id": "S2",
+      "name": "双均线交叉",
+      "repo": "kernc/backtesting.py",
+      "license": "AGPL-3.0",
+      "url": "https://github.com/kernc/backtesting.py",
+      "entry": "SmaCross",
+      "proposed_logic": "10日均线上穿或下穿20日均线时记录交叉，区别于持续走强。",
+      "inputs": "至少21期同口径日收盘价",
+      "limitations": "横盘期误报多。与已有方向判断重叠，建议作为可选提醒。",
+      "enabled": false,
+      "type": "个股",
+      "markets": [
+        "A股",
+        "美股",
+        "港股"
+      ],
+      "style": "趋势",
+      "period": "日线"
+    },
+    {
+      "id": "O2",
+      "name": "备兑看涨",
+      "repo": "goldspanlabs/optopsy",
+      "license": "AGPL-3.0",
+      "url": "https://github.com/goldspanlabs/optopsy",
+      "entry": "covered_call",
+      "proposed_logic": "持有足量股票并卖出对应看涨期权，测算权利金和上涨收益上限。",
+      "inputs": "持股数量、看涨期权买价、行权价、到期日、乘数、分红",
+      "limitations": "下跌仍会亏损，美式期权还可能提前被指派。持股不足时暂停。",
+      "enabled": false,
+      "type": "期权",
+      "markets": [
+        "美股"
+      ],
+      "style": "权利金",
+      "period": "到期"
     },
     {
       "id": "C2",
-      "category": "加密",
       "name": "强趋势回调观察",
-      "priority": "备选",
       "repo": "freqtrade/freqtrade-strategies",
-      "stars_approx": "5.7k",
       "license": "GPL-3.0",
       "url": "https://github.com/freqtrade/freqtrade-strategies/blob/main/user_data/strategies/Strategy004.py",
       "entry": "Strategy004",
       "proposed_logic": "先检查趋势强度，再观察超卖后的随机指标交叉和成交量，筛选反弹候选。",
       "inputs": "5分钟开高低收与成交量、ADX、CCI、随机指标",
       "limitations": "单边下跌可能持续超卖。原成交量门槛依赖交易对单位，需重新校准。",
-      "enabled": false
+      "enabled": false,
+      "type": "加密",
+      "markets": [
+        "现货"
+      ],
+      "style": "反转",
+      "period": "5分钟"
+    },
+    {
+      "id": "S3",
+      "name": "股票配对偏离",
+      "repo": "je-suis-tm/quant-trading",
+      "license": "Apache-2.0",
+      "url": "https://github.com/je-suis-tm/quant-trading/blob/master/Pair%20trading%20backtest.py",
+      "entry": "Pair trading",
+      "proposed_logic": "先检验两只股票的长期关系，再观察价差残差偏离均值的程度。",
+      "inputs": "两股对齐的复权收盘价、协整检验",
+      "limitations": "关系破裂时停用。仅在可配对标的间比较，不假设可以卖空。",
+      "enabled": false,
+      "type": "个股",
+      "markets": [
+        "A股",
+        "美股",
+        "港股"
+      ],
+      "style": "相对价值",
+      "period": "日线"
+    },
+    {
+      "id": "O3",
+      "name": "牛市看涨价差",
+      "repo": "goldspanlabs/optopsy",
+      "license": "AGPL-3.0",
+      "url": "https://github.com/goldspanlabs/optopsy",
+      "entry": "long_call_spread",
+      "proposed_logic": "同时买低行权价、卖高行权价的同到期看涨期权，比较净支出与到期收益上限。",
+      "inputs": "同标的两档同步买卖报价、到期日、乘数、费用",
+      "limitations": "上涨收益有限。缺一腿报价就停止测算，实际成交可能有滑点。",
+      "enabled": false,
+      "type": "期权",
+      "markets": [
+        "美股"
+      ],
+      "style": "趋势",
+      "period": "到期"
     },
     {
       "id": "C3",
-      "category": "加密",
       "name": "跨交易所价差",
-      "priority": "研究",
       "repo": "hummingbot/hummingbot",
-      "stars_approx": "21.9k",
       "license": "Apache-2.0",
       "url": "https://github.com/hummingbot/hummingbot",
       "entry": "cross_exchange_market_making",
       "proposed_logic": "原策略在一处挂单、另一处对冲。候选卡只提示扣费后仍存在的价差。",
       "inputs": "两家交易所同步盘口深度、可成交数量、手续费与延迟",
       "limitations": "盘口可能瞬间消失，两边未必同时成交。仅有单所行情时暂停。",
-      "enabled": false
+      "enabled": false,
+      "type": "加密",
+      "markets": [
+        "现货"
+      ],
+      "style": "相对价值",
+      "period": "盘口"
+    },
+    {
+      "id": "S4",
+      "name": "布林带收窄突破",
+      "entry": "Bollinger Bands Pattern Recognition",
+      "url": "https://github.com/je-suis-tm/quant-trading/blob/master/Bollinger%20Bands%20Pattern%20Recognition%20backtest.py",
+      "repo": "je-suis-tm/quant-trading",
+      "license": "Apache-2.0",
+      "enabled": false,
+      "proposed_logic": "先找价格波动逐渐变小的股票，再观察收盘价是否突破区间。",
+      "inputs": "连续日收盘价、20日均线、标准差与历史带宽",
+      "limitations": "突然放量后可能很快回到区间。复权口径变化或窗口不足时暂停。",
+      "type": "个股",
+      "markets": [
+        "A股",
+        "美股",
+        "港股"
+      ],
+      "style": "突破",
+      "period": "日线"
+    },
+    {
+      "id": "O4",
+      "name": "领口保护",
+      "entry": "collar",
+      "url": "https://github.com/goldspanlabs/optopsy",
+      "repo": "goldspanlabs/optopsy",
+      "license": "AGPL-3.0",
+      "enabled": false,
+      "proposed_logic": "持股同时买低行权价看跌、卖高行权价看涨，比较保护成本和放弃的上涨空间。",
+      "inputs": "足额持股、同到期双腿报价、行权价、乘数、费用和分红",
+      "limitations": "收益有上限，美式合约可能提前被指派。持股不匹配或缺报价时暂停。",
+      "type": "期权",
+      "markets": [
+        "美股"
+      ],
+      "style": "对冲",
+      "period": "到期"
+    },
+    {
+      "id": "C4",
+      "name": "超卖锤头反转",
+      "entry": "Strategy002",
+      "url": "https://github.com/freqtrade/freqtrade-strategies/blob/main/user_data/strategies/Strategy002.py",
+      "repo": "freqtrade/freqtrade-strategies",
+      "license": "GPL-3.0",
+      "enabled": false,
+      "proposed_logic": "当 RSI 低于30、慢速随机指标 K 低于20、收盘跌破布林下轨且出现锤头线时，记录反弹候选。",
+      "inputs": "5分钟开高低收、RSI、随机指标、布林带及锤头形态",
+      "limitations": "急跌中形态可能失效。数据断档或K线尚未收盘时不判断。",
+      "type": "加密",
+      "markets": [
+        "现货"
+      ],
+      "style": "反转",
+      "period": "5分钟"
+    },
+    {
+      "id": "S5",
+      "name": "MACD 动量转向",
+      "entry": "MACD Oscillator",
+      "url": "https://github.com/je-suis-tm/quant-trading/blob/master/MACD%20Oscillator%20backtest.py",
+      "repo": "je-suis-tm/quant-trading",
+      "license": "Apache-2.0",
+      "enabled": false,
+      "proposed_logic": "比较快慢均线的差值和信号线，观察动量由弱转强或由强转弱。",
+      "inputs": "复权日线、快慢指数均线、信号线和上一期数值",
+      "limitations": "窄幅震荡容易连续反转。均线预热不足或缺少前值时暂停。",
+      "type": "个股",
+      "markets": [
+        "A股",
+        "美股",
+        "港股"
+      ],
+      "style": "趋势",
+      "period": "日线"
+    },
+    {
+      "id": "O5",
+      "name": "买入跨式",
+      "entry": "long_straddles",
+      "url": "https://github.com/goldspanlabs/optopsy",
+      "repo": "goldspanlabs/optopsy",
+      "license": "AGPL-3.0",
+      "enabled": false,
+      "proposed_logic": "同时买入同一行权价、同一到期日的看涨和看跌，估算到期时要涨跌多少才能覆盖总权利金。",
+      "inputs": "同标的两腿卖价、行权价、到期日、乘数和费用",
+      "limitations": "波动不足可能损失全部权利金。两腿报价不同步时暂停。",
+      "type": "期权",
+      "markets": [
+        "美股"
+      ],
+      "style": "波动率",
+      "period": "到期"
+    },
+    {
+      "id": "C5",
+      "name": "盘口做市价差",
+      "entry": "Pure Market Making",
+      "url": "https://github.com/hummingbot/hummingbot",
+      "repo": "hummingbot/hummingbot",
+      "license": "Apache-2.0",
+      "enabled": false,
+      "proposed_logic": "观察买一卖一价差与挂单深度，估算扣除双边手续费后还有多少空间。",
+      "inputs": "同一交易所现货盘口、最小报价单位、挂单费率、订单量",
+      "limitations": "单侧成交后可能积累库存。盘口过期或费率不明时暂停，仅做观察。",
+      "type": "加密",
+      "markets": [
+        "现货"
+      ],
+      "style": "做市",
+      "period": "盘口"
+    },
+    {
+      "id": "O6",
+      "name": "铁鹰区间",
+      "entry": "iron_condor",
+      "url": "https://github.com/goldspanlabs/optopsy",
+      "repo": "goldspanlabs/optopsy",
+      "license": "AGPL-3.0",
+      "enabled": false,
+      "proposed_logic": "卖出中间两档看跌和看涨，在更外侧各买一份保护，观察到期盈亏区间。",
+      "inputs": "同到期四档行权价、各腿买卖报价、合约乘数和费用",
+      "limitations": "突破区间会产生损失。缺腿或提前指派会改变风险，停止按完整组合估算。",
+      "type": "期权",
+      "markets": [
+        "美股"
+      ],
+      "style": "波动率",
+      "period": "到期"
+    },
+    {
+      "id": "C6",
+      "name": "永续合约资金费率",
+      "entry": "资金费率观察",
+      "url": "",
+      "repo": "Invest Buddy",
+      "license": "",
+      "enabled": false,
+      "proposed_logic": "对照下一期预估资金费率与过去30天同结算周期的分布，提示多空持仓成本异常。",
+      "inputs": "同一平台、同一合约、结算间隔、历史已结算费率和最新预估值",
+      "limitations": "预估值可变，极端费率不代表价格即将反转。结算规则变动或历史不足时暂停。",
+      "type": "加密",
+      "markets": [
+        "永续合约"
+      ],
+      "style": "持仓成本",
+      "period": "结算周期"
     }
   ]
 }
